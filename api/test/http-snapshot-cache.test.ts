@@ -27,8 +27,8 @@ it("never serves a cached path suffix as a query string", async () => {
 });
 
 it("charges keys and backing buffers, evicts oldest first and skips oversized snapshots", () => {
-  const cache: SnapshotCache = new SnapshotCache();
-  const budget = 64 * 1024 * 1024;
+  const budget = 1024;
+  const cache: SnapshotCache = new SnapshotCache({ maxBytes: budget });
   const large = new Uint8Array(budget - 6).subarray(0, 1);
   const response = HttpServerResponse.raw(large);
   const small = HttpServerResponse.raw(new Uint8Array(2));
